@@ -1,0 +1,397 @@
+/* ===== Base styles (CRITICAL FOR FULL PAGE LAYOUT) ===== */
+html, body {
+    /* Ensures the html and body elements take up the full viewport height */
+    height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5dc; 
+    color: #1a1a1a; 
+    
+    /* NEW: Flexbox Setup for the entire page structure (Header, Main, Footer) */
+    display: flex;
+    flex-direction: column; /* Stacks Header, Main, and Footer vertically */
+}
+
+a {
+    text-decoration: none;
+    color: #b08d57; 
+}
+
+/* ------------------------------------------------------------------ */
+/* ===== Header/Navigation (CONSISTENT HEIGHT) ===== */
+/* ------------------------------------------------------------------ */
+header {
+    background-color: #1f1f1f;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    border-bottom: 3px solid #b08d57;
+}
+
+/* Container to align Logo (left) and Menu/Search (right) */
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 270px; /* altura fixa */
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* centraliza verticalmente logo e menu */
+}
+
+.header-logo {
+    height: 250px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+}
+
+
+nav {
+    margin-bottom: 10px;
+}
+
+nav a {
+    margin: 0 5px;
+    padding: 5px 10px;
+    color: #f5f5dc;
+    font-weight: 500;
+    font-size: 18px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #b08d57;
+    border-bottom: 2px solid #b08d57;
+}
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.search-input,
+.search-button {
+    height: 36px; /* altura consistente */
+}
+
+.search-input {
+    padding: 8px 12px;
+    width: 250px;
+    border: 1px solid #b08d57;
+    font-size: 14px;
+    color: #1a1a1a;
+    background-color: #f5f5dc;
+}
+
+.search-button {
+    padding: 8px 15px;
+    background-color: #b08d57;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-button:hover {
+    background-color: #e0b07a;
+}
+
+
+
+/* ---------------------------------------------------------- */
+/* ===== Main Content Adjustments (EXPANSION) ===== */
+/* ---------------------------------------------------------- */
+/* NEW: Class to limit and align the main content */
+.content-wrapper {
+    max-width: 1000px; 
+    margin: 0 auto; 
+}
+
+main {
+    /* CRITICAL: Allows main content to grow and push the footer down (Sticky Footer effect) */
+    flex-grow: 1; 
+    padding: 32px 0; /* Only vertical padding here */
+    text-align: left; 
+}
+
+main h2 {
+    font-size: 24px; 
+    color: #b08d57; 
+    text-align: left; 
+}
+
+main p {
+    font-size: 16px; 
+    margin: 16px 0;
+    text-align: justify;
+    color: #333333; 
+}
+
+/* Link and button styles in the main section */
+main a {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #1a1a1a; 
+    color: #f5f5dc; 
+    border-radius: 6px;
+    margin-top: 12px;
+}
+
+main a:hover { 
+    background-color: #333333; 
+}
+
+
+/* ===== Footer (FIXED ALIGNMENT AND COLOR) ===== */
+footer {
+    background-color: #333333;
+    color: #f5f5dc;
+    padding: 20px 0; /* altura fixa */
+    width: 100%;
+    flex-shrink: 0;
+    border-top: 3px solid #b08d57;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer .footer-content p {
+    color: #f5f5dc;
+    font-size: 1.2em;
+    text-align: center;
+    margin: 0;
+}
+
+.social-links a {
+    color: #f5f5dc;
+    font-size: 2em;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #b08d57;
+}
+
+
+/* ===== Images row inside card (centralização mantida, pois são imagens) ===== */
+.images-row {
+    display: flex;
+    gap: 5px;
+    justify-content: center; 
+    margin-bottom: 12px;
+}
+
+.images-row img {
+    width: 32%; 
+    height: 500px; 
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* ===== Hero Banner Style (Index Page) ===== */
+/* ------------------------------------------------------------------ */
+.hero-banner {
+    background-image: url('images/reception.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    height: 800px; 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+    position: relative;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); 
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; 
+    color: white;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 4em; 
+    margin-bottom: 15px;
+    color: #f5f5dc; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    text-align: center; /* Ensures the title is centered */
+}
+
+.hero-content p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: #f5f5dc;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Estilo para o botão principal do banner */
+.hero-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #b08d57; 
+    color: #1a1a1a;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.hero-button:hover {
+    background-color: #e0b07a;
+}
+
+/* ------------------------------------------------------------------ */
+/* ===== Location Map Section (Index Page) ===== */
+/* ------------------------------------------------------------------ */
+.location-section {
+    max-width: 1200px;
+    margin: 50px auto; 
+    padding: 20px;
+    text-align: center;
+}
+
+.location-section h2 {
+    color: #1a1a1a;
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.location-section p {
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Contêiner que garante que o mapa seja responsivo */
+.map-container {
+    position: relative;
+    overflow: hidden;
+    height: 450px; 
+    margin: 20px 0;
+    border: 3px solid #b08d57; 
+    border-radius: 4px;
+}
+
+.map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para o botão "View on Google Maps" */
+.map-link-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #b08d57; 
+    color: #1a1a1a; 
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.map-link-button:hover {
+    background-color: #e0b07a;
+}
+
+/* ===== Suite description inside card (restaurando estilos originais) ===== */
+.card ul {
+    font-size: 2em; 
+    margin-bottom: 12px;
+    padding-left: 40px;
+    color: #555555; 
+    text-align: left; 
+}
+
+.card h3 {
+    font-size: 3em; 
+    margin-bottom: 12px;
+    color: #b08d57; 
+    text-align: left; 
+    font-weight: bold;
+}
+
+/* ===== Card button ===== */
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #b08d57; 
+    color: #1a1a1a; 
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 2em; 
+    font-weight: bold;
+    margin-top: 12px;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #e0b07a; 
+}
+
+/* Estilos gerais de tags (mantidos por segurança) */
+h1 {
+    color: #b08d57; 
+    background-color: transparent; 
+    font-size: 60px; 
+}
+p {
+    color: #1a1a1a; 
+    background-color: transparent; 
+    font-size: 30px; 
+}
+
+/* ------------------------------------------------------------------ */
+/* ===== Social Links Style ===== */
+/* ------------------------------------------------------------------ */
+.social-links a {
+    color: #f5f5dc; 
+    font-size: 2.5em; 
+    margin-left: 15px; 
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #b08d57; 
+}

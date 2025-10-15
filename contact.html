@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Henrietta Suites</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </head>
+<body>
+
+    <header>
+    <div class="header-content">
+        <img src="images/HenriettaLogo.avif" alt="Henrietta Suites Logo" class="header-logo">
+        
+        <div class="header-right">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="listings.html">Our Suites</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" placeholder="Search for a Suite or Location..." class="search-input">
+                <button class="search-button">Search</button>
+            </div>
+        </div>
+    </div>
+</header>
+    <main>
+        <h2>Contact Us</h2>
+
+        <form id="contactForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" name="phone" required><br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea><br><br>
+
+            <button type="submit" class="button">Submit</button>
+        </form>
+
+    </main>
+
+    <footer>
+    <div class="footer-content"> 
+        <p>© 2025 Henrietta Suites</p>
+        <div class="social-links">
+            <a href="URL_DO_SEU_INSTAGRAM" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="URL_DO_SEU_FACEBOOK" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="URL_DO_SEU_TWITTER" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+    <script>
+    // selects the form by ID
+    const form = document.getElementById('contactForm');
+
+    // adds an event listener that runs when the user clicks submit
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // prevents actual form submission
+
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        // Validate Name (only letters and spaces)
+        if (!/^[A-Za-z\s]+$/.test(name)) {
+            alert("Name can only contain letters and spaces.");
+            return;
+        }
+
+        // Validate Phone (9 or 10 digits only)
+        if (!/^\d{9,10}$/.test(phone)) {
+            alert("Phone must be 9 or 10 digits and contain only numbers.");
+            return;
+        }
+        
+        // Basic validation for email (checks if it looks like an email)
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+        
+        // Basic validation for message (must not be empty)
+        if (message.length === 0) {
+            alert("The message field cannot be empty.");
+            return;
+        }
+
+        alert("Form submitted successfully!");
+        form.reset();
+    });
+
+    </script>
+    </body>
+</html>
